@@ -69,6 +69,12 @@ class PublicApi {
         contactDelivery.notifyOwner(message, profile().email());
     }
 
+    @PostMapping(path = "/contact/github-pages", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    void githubPagesContact(@Valid @RequestBody ContactInput message) {
+        contact(message);
+    }
+
     @GetMapping("/media/{id}")
     ResponseEntity<byte[]> media(@PathVariable UUID id) {
         return store.image(id).map(image -> ResponseEntity.ok()

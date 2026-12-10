@@ -18,8 +18,8 @@ interface Session {
 })
 export class Admin {
   private readonly api = inject(PortfolioApi);
-  protected readonly enabled = this.api.localFormsEnabled;
-  protected readonly adminUrl = this.api.remotePage('/admin');
+  protected readonly enabled = this.api.localAdminEnabled;
+  protected readonly adminUrl = this.api.remoteAdminUrl;
   protected readonly username = signal<string | null>(null);
   protected readonly checking = signal(this.enabled);
   protected readonly busy = signal(false);

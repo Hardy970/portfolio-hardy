@@ -12,6 +12,12 @@ interface CsrfToken {
   token: string;
 }
 
+interface ContactInput {
+  name: string;
+  email: string;
+  message: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PortfolioApi {
   private readonly base = inject(API_URL);
@@ -19,11 +25,8 @@ export class PortfolioApi {
 
   readonly enabled = Boolean(this.base);
   private readonly remoteOrigin = URL.canParse(this.base) ? new URL(this.base).origin : '';
-  readonly localFormsEnabled = this.enabled && !this.remoteOrigin;
-
-  remotePage(path: '/admin' | '/contact') {
-    return this.remoteOrigin && this.remoteOrigin + path;
-  }
+  readonly localAdminEnabled = this.enabled && !this.remoteOrigin;
+  readonly remoteAdminUrl = this.remoteOrigin && this.remoteOrigin + '/admin';
 
   mediaUrl(path: string) {
     return path.startsWith('/api/media/') ? this.remoteOrigin + path : path;
@@ -39,6 +42,17 @@ export class PortfolioApi {
         method, this.base + path, { body, headers: { [headerName]: token }, timeout: 20000 },
       )),
     );
+  }
+
+  sendContact(message: ContactInput) {
+    if (this.remoteOrigin) {
+      return this.injector.get(HttpClient).post<void>(this.base + '/contact/github-pages', message, {
+        credentials: 'omit',
+        timeout: 20000,
+      });
+    }
+
+    return this.change<void>('POST', '/contact', message);
   }
 
   upload(file: File) {

@@ -11,7 +11,7 @@ import { SiteProfile } from '../../services/site-profile';
 export class Footer {
   private readonly api = inject(PortfolioApi);
   protected readonly profile = inject(SiteProfile).profile;
-  protected readonly adminUrl = this.api.remotePage('/admin');
-  protected readonly adminEnabled = this.api.localFormsEnabled;
+  protected readonly adminUrl = this.api.remoteAdminUrl;
+  protected readonly adminEnabled = this.api.localAdminEnabled;
   protected readonly currentYear = new Date().getFullYear();
 }

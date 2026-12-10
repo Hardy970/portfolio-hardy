@@ -10,8 +10,7 @@ import { SiteProfile } from '../../services/site-profile';
 export class Contact {
   private readonly api = inject(PortfolioApi);
   protected readonly profile = inject(SiteProfile).profile;
-  protected readonly formEnabled = this.api.localFormsEnabled;
-  protected readonly contactUrl = this.api.remotePage('/contact');
+  protected readonly formEnabled = this.api.enabled;
   protected readonly status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   protected sendMessage(event: SubmitEvent, form: HTMLFormElement) {
@@ -25,7 +24,7 @@ export class Contact {
       message: String(fields.get('message') ?? '').trim(),
     };
     this.status.set('sending');
-    this.api.change<void>('POST', '/contact', message).subscribe({
+    this.api.sendContact(message).subscribe({
       next: () => {
         form.reset();
         this.status.set('sent');

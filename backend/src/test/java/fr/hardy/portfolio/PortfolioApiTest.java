@@ -23,6 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.hasItem;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -89,7 +90,37 @@ class PortfolioApiTest {
         assertTrue(sent.getText().contains("Bonjour depuis le formulaire."));
         var admin = login();
         mvc.perform(get("/api/admin/messages").session(admin)).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].email").value("visitor@example.test"));
+                .andExpect(jsonPath("$[*].email", hasItem("visitor@example.test")));
+    }
+
+    @Test
+    void githubPagesCanSendAnAnonymousContactMessage() throws Exception {
+        String githubPages = "https://hardy970.github.io";
+        String path = "/api/contact/github-pages";
+        var message = """
+                {"name":"Visiteur GitHub Pages","email":"pages@example.test","message":"Bonjour depuis GitHub Pages."}
+                """;
+
+        mvc.perform(options(path).header("Origin", githubPages)
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "content-type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", githubPages))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"));
+        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(message))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(path).header("Origin", "https://unrelated.example")
+                        .contentType(MediaType.APPLICATION_JSON).content(message))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(path).header("Origin", githubPages)
+                        .contentType(MediaType.APPLICATION_JSON).content(message))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Access-Control-Allow-Origin", githubPages));
+
+        assertEquals("pages@example.test", mail.lastMessage.get().getReplyTo());
+        mvc.perform(get("/api/admin/messages").session(login()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].email", hasItem("pages@example.test")));
     }
 
     @Test
