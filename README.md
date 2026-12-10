@@ -75,6 +75,8 @@ Le [portfolio sur GitHub Pages](https://hardy970.github.io/portfolio-hardy/) aff
 
 Les modifications de contenu enregistrées dans l’administration apparaissent sur GitHub Pages au prochain chargement. Si l’adresse Northflank change, mets à jour [l’adresse de l’API pour GitHub Pages](frontend/src/app/config/api.github-pages.ts), puis republie le frontend.
 
+La publication sur GitHub Pages ajoute le script Cloudflare Web Analytics avec [le jeton public de `hardy970.github.io`](frontend/scripts/add-web-analytics.mjs). Les statistiques se consultent dans le [tableau de bord Cloudflare](https://dash.cloudflare.com/?to=/:account/web-analytics).
+
 ### Déploiement du site complet
 
 Le [Dockerfile](Dockerfile) assemble Angular et Spring Boot dans un seul service. Le site, l’API, le formulaire et l’administration fonctionnent aussi ensemble à l’adresse de ce service.

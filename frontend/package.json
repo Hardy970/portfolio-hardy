@@ -8,7 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "predeploy": "npm run build -- --configuration production,github-pages --base-href /portfolio-hardy/",
+    "predeploy": "npm run build -- --configuration production,github-pages --base-href /portfolio-hardy/ && node scripts/add-web-analytics.mjs",
     "deploy": "gh-pages -d dist/portfolio-hardy/browser"
   },
   "prettier": {
