@@ -1,0 +1,16 @@
+.git
+.agents
+.aws
+.codex
+.vscode
+**/node_modules
+**/.angular
+**/dist
+**/out-tsc
+**/target
+backend/data
+backend/.tooling
+**/.env*
+**/.npmrc*
+**/*.pem
+**/*.key

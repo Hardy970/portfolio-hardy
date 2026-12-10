@@ -1,0 +1,202 @@
+.admin-nav, .session-bar, .form-actions, .media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.session-bar {
+  justify-content: space-between;
+  margin-block: 1.25rem;
+}
+
+.admin-nav {
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-nav button {
+  min-height: 2.75rem;
+  padding-inline: 0.35rem;
+  border-bottom: 2px solid transparent;
+}
+
+.admin-nav button[aria-pressed='true'] {
+  border-color: var(--accent);
+  font-weight: 650;
+}
+
+.editor-form {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--surface);
+}
+
+.login-form {
+  max-width: 29rem;
+  margin-top: 1.5rem;
+}
+
+.editor-title {
+  color: var(--ink);
+  font: 400 clamp(1.7rem, 4vw, 2.5rem) / 1.1 var(--display-font);
+}
+
+.editor-form label, .upload {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.editor-form input:not([type='checkbox']), .editor-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.25rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.editor-form textarea {
+  resize: vertical;
+}
+
+.editor-form .check {
+  display: flex;
+  align-items: center;
+}
+
+.secondary-action, .danger-action, .media-actions button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.25rem;
+}
+
+.danger-action, [role='alert'] {
+  color: #962e2e;
+}
+
+button:disabled, input:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.feedback {
+  margin-top: 1rem;
+}
+
+.project-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.project-menu ul {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-menu li button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.project-menu li button[aria-pressed='true'] {
+  background: var(--panel);
+  font-weight: 650;
+}
+
+.profile-form {
+  max-width: 46rem;
+}
+
+.profile-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.media-section {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+}
+
+.media-section legend {
+  padding-inline: 0.3rem;
+  font-weight: 600;
+}
+
+.media-section img {
+  border-radius: 0.25rem;
+  object-fit: cover;
+}
+
+.media-list {
+  width: 100%;
+}
+
+.media-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.media-actions {
+  grid-column: 1 / -1;
+}
+
+.upload input {
+  max-width: 100%;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.upload input::file-selector-button {
+  margin-right: 0.55rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.25rem;
+  background: var(--panel);
+}
+
+small, time {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.inbox {
+  display: grid;
+  gap: 1rem;
+}
+
+.inbox h3 {
+  font-weight: 650;
+}
+
+.message-body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 45rem) {
+  .project-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

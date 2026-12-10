@@ -1,0 +1,47 @@
+<section class="site-shell page-section project-index">
+  <h1 class="page-title">Mes projets</h1>
+  @if (apiUnavailable()) {
+    <p class="notice" role="status">Le catalogue en ligne est indisponible. Les fiches locales sont affichées.</p>
+  }
+
+  <div class="filter">
+    <div class="field">
+      <span class="filter-label" id="technology-label">Technologie</span>
+      <details #picker class="technology-picker"
+               (keydown.escape)="picker.open = false; trigger.focus()"
+               (document:click)="closeOnOutsideClick(picker, $event)">
+        <summary #trigger aria-labelledby="technology-label technology-value">
+          <span id="technology-value">{{ selectedTechnology() || 'Toutes les technologies' }}</span>
+        </summary>
+        <ul aria-label="Technologies">
+          @for (option of filterOptions(); track option) {
+            <li>
+              <button type="button" [attr.aria-pressed]="selectedTechnology() === option"
+                      (click)="selectedTechnology.set(option); picker.open = false; trigger.focus()">
+                {{ option || 'Toutes les technologies' }}
+              </button>
+            </li>
+          }
+        </ul>
+      </details>
+    </div>
+
+    <p class="result-count" role="status">
+      {{ filteredProjects().length }} {{ filteredProjects().length === 1 ? 'projet' : 'projets' }}
+    </p>
+  </div>
+
+  @if (filteredProjects().length) {
+    <ul class="project-grid">
+      @for (project of filteredProjects(); track project.id) {
+        <li><app-project-card [project]="project" (open)="selectedProject.set(project)" /></li>
+      }
+    </ul>
+  } @else {
+    <p class="notice">Aucun projet à afficher.</p>
+  }
+</section>
+
+@if (selectedProject(); as project) {
+  <app-project-modal [project]="project" (close)="selectedProject.set(null)" />
+}

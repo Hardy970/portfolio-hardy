@@ -1,0 +1,82 @@
+<div class="project-editor">
+  <aside class="project-menu">
+    <button class="primary-action" type="button" [disabled]="busy() || uploading()" (click)="edit()">
+      Ajouter un projet
+    </button>
+    @if (unavailable()) { <p class="feedback" role="alert">Le catalogue en ligne est indisponible.</p> }
+    <ul>
+      @for (project of projects(); track project.id) {
+        <li>
+          <button type="button" [attr.aria-pressed]="draft.id === project.id"
+                  [disabled]="busy() || uploading()" (click)="edit(project)">{{ project.title }}</button>
+        </li>
+      } @empty {
+        <li>Aucun projet</li>
+      }
+    </ul>
+  </aside>
+
+  <form class="editor-form" #projectForm="ngForm" (ngSubmit)="projectForm.valid && save()">
+    <h2 class="editor-title">{{ draft.id === undefined ? 'Nouveau projet' : 'Modifier le projet' }}</h2>
+    <label>
+      Titre
+      <input name="title" [(ngModel)]="draft.title" maxlength="140" required>
+    </label>
+    <label>
+      Description
+      <textarea name="description" rows="5" [(ngModel)]="draft.description" maxlength="5000" required></textarea>
+    </label>
+    <label>
+      Technologies
+      <input name="technologies" [(ngModel)]="draft.technologies" placeholder="Java, Spring Boot" maxlength="1020">
+      <small>Sépare les technologies par des virgules.</small>
+    </label>
+    <label>
+      Lien GitHub
+      <input name="github" type="url" [(ngModel)]="draft.githubUrl" maxlength="500">
+    </label>
+    <label>
+      Priorité sur l’accueil
+      <input name="weight" type="number" step="1" [(ngModel)]="draft.weight" required>
+      <small>Les trois projets avec la priorité la plus élevée sont affichés.</small>
+    </label>
+    <label class="check">
+      <input name="demo" type="checkbox" [(ngModel)]="draft.demo">
+      Projet de démonstration
+    </label>
+
+    <fieldset class="media-section">
+      <legend>Images du projet</legend>
+      <app-image-upload label="Ajouter des images" [multiple]="true" [(busy)]="uploading"
+                        (uploaded)="draft.images.push($event)" />
+      @if (draft.images.length) {
+        <ol class="media-list">
+          @for (image of draft.images; track $index; let i = $index) {
+            <li>
+              <img [src]="image" [appImageFallback]="defaultImage" [alt]="'Image ' + (i + 1)" width="100" height="70">
+              <span>{{ i === 0 ? 'Image de couverture' : 'Image ' + (i + 1) }}</span>
+              <div class="media-actions">
+                <button type="button" [disabled]="i === 0 || busy()" (click)="moveImage(i, -1)">Monter</button>
+                <button type="button" [disabled]="i === draft.images.length - 1 || busy()"
+                        (click)="moveImage(i, 1)">Descendre</button>
+                <button type="button" [disabled]="busy()" (click)="draft.images.splice(i, 1)">Retirer</button>
+              </div>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p>La photo par défaut sera utilisée.</p>
+      }
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-action" [disabled]="busy() || uploading()">Enregistrer</button>
+      @if (draft.id !== undefined) {
+        <button type="button" class="danger-action" [disabled]="busy() || uploading()"
+                (click)="remove(draft.id)">Supprimer le projet</button>
+      }
+    </div>
+    @if (feedback()) { <p role="status">{{ feedback() }}</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+  </form>
+</div>

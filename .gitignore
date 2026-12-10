@@ -1,44 +1,39 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
-
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
-
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
+# Dépendances, compilation et tests
+node_modules/
+dist/
+out-tsc/
+.angular/
+/backend/target/
+/backend/data/
+/backend/.tooling/
+/.sass-cache/
+/coverage/
+/tmp/
 __screenshots__/
+*.tsbuildinfo
+npm-debug.log*
+testem.log
 
-# System files
+# Configuration locale et identifiants
+.env
+.env.*
+!.env.example
+.npmrc.local
+/.aws/
+/.agents/
+/.codex/
+*.pem
+*.key
+
+# Éditeurs
+.idea/
+/.vscode/*
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+!/.vscode/mcp.json
+/.history/
+
+# Système
 .DS_Store
 Thumbs.db

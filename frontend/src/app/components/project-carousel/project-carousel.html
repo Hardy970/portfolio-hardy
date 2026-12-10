@@ -1,0 +1,60 @@
+<section id="project-carousel" class="carousel" aria-label="Projets à la une">
+  @if (projects().length) {
+    <button type="button" class="step previous" aria-label="Projet précédent" (click)="step(-1)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="m15 19-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button type="button" class="step next" aria-label="Projet suivant" (click)="step(1)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="m9 5 7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  }
+
+  <div class="slides">
+    @for (project of projects(); track project.id; let i = $index) {
+      <div
+        class="slide project-slide"
+        [class.active]="i === currentIndex()"
+        [inert]="i !== currentIndex()"
+      >
+        <app-project-card [project]="project" [featured]="true" (open)="openProject(project)" />
+      </div>
+    }
+
+    <div
+      class="slide all-projects"
+      [class.active]="currentIndex() === projects().length"
+      [inert]="currentIndex() !== projects().length"
+    >
+      <div class="all-projects-content">
+        <h3>Tous les projets</h3>
+        <a routerLink="/projets">Ouvrir la liste</a>
+      </div>
+    </div>
+  </div>
+
+  @if (projects().length) {
+    <div class="positions" role="group" aria-label="Choisir la carte à afficher">
+      @for (project of projects(); track project.id; let i = $index) {
+        <button
+          type="button"
+          [attr.aria-label]="project.title"
+          [attr.aria-current]="i === currentIndex() ? 'true' : null"
+          (click)="goToIndex(i)"
+        ></button>
+      }
+      <button
+        type="button"
+        aria-label="Tous les projets"
+        [attr.aria-current]="currentIndex() === projects().length ? 'true' : null"
+        (click)="goToIndex(projects().length)"
+      ></button>
+    </div>
+  }
+</section>
+
+@if (selectedProject(); as project) {
+  <app-project-modal [project]="project" (close)="closeProject()" />
+}

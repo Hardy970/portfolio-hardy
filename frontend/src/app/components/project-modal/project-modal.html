@@ -1,0 +1,62 @@
+<dialog
+  #dialog
+  class="project-dialog"
+  [class.fullscreen]="isFullscreen()"
+  [attr.aria-label]="project().title"
+  (cancel)="onCancel($event)"
+  (close)="close.emit()"
+  (click)="$event.target === dialog && dialog.close()"
+>
+  <button
+    type="button"
+    class="close-button"
+    autofocus
+    (click)="isFullscreen() ? toggleFullscreen() : dialog.close()"
+  >{{ isFullscreen() ? 'Quitter le plein écran' : 'Fermer' }}</button>
+
+  <div class="gallery" aria-label="Images du projet">
+    @for (image of images(); track $index; let i = $index) {
+      <div class="image-slide" [class.active]="i === currentImgIndex()" [inert]="i !== currentImgIndex()">
+        <img [src]="image" [appImageFallback]="fallbackImage()"
+             [alt]="project().images.length ? 'Image ' + (i + 1) + ' de ' + project().title : 'Illustration par défaut'">
+        @if (!isFullscreen()) {
+          <button type="button" class="expand-image" aria-label="Agrandir l’image"
+                  (click)="toggleFullscreen()"></button>
+        }
+      </div>
+    }
+
+    @if (images().length > 1) {
+      <button type="button" class="step previous" aria-label="Image précédente" (click)="step(-1)">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button type="button" class="step next" aria-label="Image suivante" (click)="step(1)">
+        <span aria-hidden="true">›</span>
+      </button>
+
+      <div class="positions" role="group" aria-label="Choisir une image">
+        @for (image of images(); track $index; let i = $index) {
+          <button type="button" [attr.aria-label]="'Image ' + (i + 1)"
+                  [attr.aria-current]="i === currentImgIndex() ? 'true' : null"
+                  (click)="showImage(i)"></button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (!isFullscreen()) {
+    <div class="details">
+      <h2 class="section-title">{{ project().title }}</h2>
+      <p class="description">{{ project().description }}</p>
+      <p class="technologies">{{ project().languages.join(' · ') }}</p>
+
+      @if (project().githubUrl; as url) {
+        <a class="text-link" [href]="url" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
+      }
+
+      @if (project().demo) {
+        <p class="description">Projet de démonstration</p>
+      }
+    </div>
+  }
+</dialog>

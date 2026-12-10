@@ -1,0 +1,6 @@
+<a class="skip-link" [routerLink]="[]" fragment="contenu" (click)="content.focus()">Aller au contenu</a>
+<app-navbar />
+<main #content id="contenu" tabindex="-1">
+  <router-outlet />
+</main>
+<app-footer />

@@ -1,0 +1,50 @@
+<section class="site-shell page-section admin">
+  <h1 class="page-title">Administration</h1>
+  @if (error()) { <p class="feedback" role="alert">{{ error() }}</p> }
+
+  @if (!enabled) {
+    <p class="feedback">L’administration est disponible sur le site hébergé avec Spring Boot.</p>
+  } @else if (checking()) {
+    <p class="feedback" role="status">Chargement de la session…</p>
+  } @else if (username(); as adminName) {
+    <div class="session-bar">
+      <p>Connecté en tant que <strong>{{ adminName }}</strong></p>
+      <button type="button" class="secondary-action" [disabled]="busy()" (click)="logout()">
+        Se déconnecter
+      </button>
+    </div>
+
+    <nav class="admin-nav" aria-label="Administration du portfolio">
+      <button type="button" [attr.aria-pressed]="active() === 'projects'" (click)="active.set('projects')">
+        Projets
+      </button>
+      <button type="button" [attr.aria-pressed]="active() === 'profile'" (click)="active.set('profile')">
+        Profil
+      </button>
+      <button type="button" [attr.aria-pressed]="active() === 'messages'" (click)="active.set('messages')">
+        Messages
+      </button>
+    </nav>
+
+    @switch (active()) {
+      @case ('projects') { <app-project-editor /> }
+      @case ('profile') { <app-profile-editor /> }
+      @case ('messages') { <app-admin-inbox /> }
+    }
+  } @else {
+    <form class="editor-form login-form" (submit)="login($event, usernameField.value, passwordField.value)">
+      <h2 class="editor-title">Connexion</h2>
+      <label>
+        Identifiant
+        <input #usernameField name="username" type="text" autocomplete="username" required>
+      </label>
+      <label>
+        Mot de passe
+        <input #passwordField name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="primary-action" [disabled]="busy()">
+        {{ busy() ? 'Connexion…' : 'Se connecter' }}
+      </button>
+    </form>
+  }
+</section>

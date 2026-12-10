@@ -1,0 +1,26 @@
+<article>
+  <div class="preview">
+    <img class="cover" [src]="project().images[0] || fallbackImage()"
+         [appImageFallback]="fallbackImage()" alt="" loading="lazy">
+  </div>
+
+  <div class="summary">
+    <h3>
+      <button type="button" aria-haspopup="dialog" (click)="open.emit()">
+        {{ project().title }}
+      </button>
+    </h3>
+    <ul class="technologies" aria-label="Technologies">
+      @for (language of project().languages; track language) {
+        <li>{{ language }}</li>
+      }
+    </ul>
+    @if (project().githubUrl; as url) {
+      <a class="text-link source-link" [href]="url" target="_blank" rel="noopener noreferrer"
+         [attr.aria-label]="'Code de ' + project().title + ' sur GitHub'">Voir sur GitHub</a>
+    }
+    @if (project().demo) {
+      <p class="demo-label">Projet de démonstration</p>
+    }
+  </div>
+</article>

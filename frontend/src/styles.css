@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f6f0;
+  --surface: #fffdf8;
+  --ink: #232a25;
+  --muted: #546056;
+  --accent: #244635;
+  --accent-hover: #162f23;
+  --line: #cdd1c5;
+  --field-line: #8a9588;
+  --panel: #e7ebe1;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --header-height: 4.5rem;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.site-shell {
+  width: min(100% - 3rem, 70rem);
+  margin-inline: auto;
+}
+
+.page-section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.page-title, .section-title {
+  color: var(--ink);
+  font-family: var(--display-font);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.page-title {
+  font-size: clamp(3.1rem, 8vw, 5.2rem);
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.text-link:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.primary-action {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.25rem;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.primary-action:hover {
+  background: var(--accent-hover);
+}
+
+.primary-action:focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (max-width: 35rem) {
+  .site-shell {
+    width: calc(100% - 2rem);
+  }
+}

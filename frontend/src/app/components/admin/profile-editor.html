@@ -1,0 +1,63 @@
+<form class="editor-form profile-form" #profileForm="ngForm" (ngSubmit)="profileForm.valid && save()">
+  <h2 class="editor-title">Profil du portfolio</h2>
+
+  <label>
+    Nom affiché
+    <input name="name" [(ngModel)]="draft().name" maxlength="100" required>
+  </label>
+  <label>
+    Titre de l’onglet d’accueil
+    <input name="pageTitle" [(ngModel)]="draft().pageTitle" maxlength="100" required>
+  </label>
+  <label>
+    Présentation de l’accueil
+    <textarea name="intro" rows="3" [(ngModel)]="draft().intro" maxlength="800" required></textarea>
+  </label>
+  <label>
+    À propos
+    <textarea name="about" rows="6" [(ngModel)]="draft().aboutText" maxlength="12000"></textarea>
+    <small>Sépare les paragraphes par une ligne vide.</small>
+  </label>
+  <label>
+    Adresse e-mail de contact
+    <input name="email" type="email" [(ngModel)]="draft().email" maxlength="254" email required>
+  </label>
+  <label>
+    Lien LinkedIn
+    <input name="linkedin" type="url" [(ngModel)]="draft().linkedinUrl" maxlength="500">
+  </label>
+  <label>
+    Lien GitHub
+    <input name="github" type="url" [(ngModel)]="draft().githubUrl" maxlength="500">
+  </label>
+
+  <div class="profile-media">
+    <fieldset class="media-section">
+      <legend>Portrait</legend>
+      <img [src]="draft().portraitUrl" [appImageFallback]="defaultPortrait" alt="Portrait actuel"
+           width="160" height="110">
+      <app-image-upload label="Changer le portrait" [(busy)]="uploadingPortrait"
+                        (uploaded)="draft().portraitUrl = $event" />
+      <button type="button" class="secondary-action" [disabled]="uploadingPortrait()"
+              (click)="draft().portraitUrl = defaultPortrait">Rétablir le portrait d’origine</button>
+    </fieldset>
+
+    <fieldset class="media-section">
+      <legend>Image de projet par défaut</legend>
+      <img [src]="draft().defaultProjectImageUrl" [appImageFallback]="defaultImage" alt="Aperçu de remplacement"
+           width="160" height="110">
+      <app-image-upload label="Changer l’image" [(busy)]="uploadingDefault"
+                        (uploaded)="draft().defaultProjectImageUrl = $event" />
+      <button type="button" class="secondary-action" [disabled]="uploadingDefault()"
+              (click)="draft().defaultProjectImageUrl = defaultImage">Rétablir l’image d’origine</button>
+    </fieldset>
+  </div>
+
+  <div class="form-actions">
+    <button class="primary-action" type="submit" [disabled]="busy() || uploadingPortrait() || uploadingDefault()">
+      Enregistrer les modifications
+    </button>
+  </div>
+  @if (feedback()) { <p role="status">{{ feedback() }}</p> }
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+</form>

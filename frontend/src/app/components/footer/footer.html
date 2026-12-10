@@ -1,0 +1,13 @@
+<footer>
+  <div class="site-shell footer-inner">
+    <small>© {{ currentYear }} {{ profile().name }}</small>
+    <nav aria-label="Navigation de pied de page">
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/projets">Projets</a>
+      <a routerLink="/contact">Contact</a>
+      @if (adminEnabled) {
+        <a routerLink="/admin">Administration</a>
+      }
+    </nav>
+  </div>
+</footer>

@@ -1,59 +1,85 @@
-# PortfolioHardy
+# Portfolio de Hardy Adimou
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+Le dépôt réunit le site Angular dans `frontend/` et l’API Java Spring Boot dans `backend/`. Angular affiche le portfolio. Spring Boot enregistre le contenu, reçoit les messages et contrôle les accès à l’administration.
 
-## Development server
+## Lancer en local
 
-To start a local development server, run:
+Pour lancer un nouveau clone, installe Node.js 24, npm, Java 21 et Maven.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Lance d’abord Spring Boot dans un terminal à la racine du dépôt.
 
 ```bash
-ng generate component component-name
+./backend/run-local.sh
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Le serveur écoute sur `http://127.0.0.1:8080`. Lance Angular dans un deuxième terminal.
 
 ```bash
-ng generate --help
+cd frontend
+npm ci
+npm start
 ```
 
-## Building
+Ouvre [localhost:4200](http://localhost:4200). Le proxy d’Angular transmet `/api/**` à Spring Boot. Si Vite affiche `ECONNREFUSED 127.0.0.1:8080`, vérifie que le premier terminal est toujours actif et que Spring Boot a fini de démarrer.
 
-To build the project run:
+En local, les pages lisent les projets et le profil dans la base via `GET /api/projects` et `GET /api/profile`. Les fichiers JSON servent à l’initialisation et au rendu de secours. Les modifications enregistrées dans l’administration apparaissent sur les pages publiques.
+
+## Administration
+
+Définis le mot de passe avant de démarrer le backend. Ces commandes se lancent sous Bash.
 
 ```bash
-ng build
+read -rsp 'Mot de passe administrateur : ' PORTFOLIO_ADMIN_PASSWORD
+export PORTFOLIO_ADMIN_PASSWORD
+printf '\n'
+./backend/run-local.sh
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+L’identifiant est `admin` par défaut. Tu peux le personnaliser avec `PORTFOLIO_ADMIN_USERNAME`. Si le fichier local `backend/.tooling/admin-password` existe, le script utilise ce mot de passe en l’absence de la variable d’environnement. Ouvre ensuite [localhost:4200/admin](http://localhost:4200/admin) et connecte-toi.
 
-## Running unit tests
+- **Projets** permet d’ajouter, modifier ou supprimer les fiches, de régler leur ordre sur l’accueil, de changer leur lien GitHub et de gérer leurs images. La première image sert de couverture. Avec plusieurs images, la fiche les fait défiler toutes les cinq secondes. La photo par défaut s’affiche lorsque la liste est vide.
+- **Profil** permet de modifier le nom, les textes d’accueil, le titre de l’onglet, le portrait, la photo de projet par défaut et les coordonnées publiques.
+- **Messages** affiche les messages envoyés depuis le formulaire. L’API vérifie la session administrateur avant chaque modification et avant l’accès aux messages.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+La base H2 se trouve dans `backend/data/`. Elle conserve les textes, les projets, les fichiers importés et les messages entre les redémarrages. Au premier lancement, Spring Boot initialise les fiches et le profil depuis les fichiers JSON de `frontend/src/app/data/`.
+
+## Formulaire de contact
+
+Le bouton **Envoyer** transmet le formulaire à Spring Boot. Le destinataire peut lire le message dans l’administration. Pour recevoir également une notification par e-mail, configure un serveur SMTP avec `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` et, si nécessaire, `PORTFOLIO_MAIL_FROM`. Pour un serveur SMTP avec STARTTLS sur le port 587, renseigne également `SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true` et `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=true`. La notification est envoyée à l’adresse de contact enregistrée dans le profil.
+
+## Tests et build
 
 ```bash
-ng test
+npm --prefix frontend test -- --watch=false
+mvn -f backend/pom.xml test
+npm --prefix frontend run build
+mvn -f backend/pom.xml -Pfullstack package
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Le profil Maven `fullstack` embarque le build Angular dans le JAR. Lance-le depuis `backend/`.
 
 ```bash
-ng e2e
+java -jar target/portfolio-backend-0.1.0.jar
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Sur un domaine servi en HTTPS, configure `PORTFOLIO_SECURE_COOKIE=true`. Fais persister le dossier de données de Spring Boot entre les déploiements.
 
-## Additional Resources
+## Hébergement gratuit
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Le script `npm --prefix frontend run deploy` publie un aperçu statique sur GitHub Pages à partir des fichiers JSON. Pour le portfolio dynamique, le [Dockerfile](Dockerfile) assemble Angular et Spring Boot dans un seul service. Le site, l’API, le formulaire et l’administration utilisent alors la même adresse HTTPS.
+
+Le [Blueprint Render](render.yaml) prépare un service web gratuit dans la région de Francfort. Neon fournit la base PostgreSQL. Render met le service en veille après 15 minutes sans trafic et son système de fichiers est temporaire. PostgreSQL conserve les projets, les messages et les photos importées. [Offre gratuite Render](https://render.com/docs/free) · [Offre gratuite Neon](https://neon.com/docs/introduction/plans)
+
+1. Crée un projet PostgreSQL sur Neon. Récupère l’hôte, le nom de la base et les identifiants dans **Connect**. [Connexion Java à Neon](https://neon.com/docs/guides/java)
+2. Crée un **Blueprint** sur Render à partir du dépôt GitHub. Les variables demandées par `render.yaml` se renseignent dans Render.
+
+   | Variable | Valeur |
+   | --- | --- |
+   | `PORTFOLIO_DB_URL` | `jdbc:postgresql://HOTE/BASE?sslmode=require&channelBinding=require` |
+   | `PORTFOLIO_DB_USERNAME` | Le rôle PostgreSQL de Neon |
+   | `PORTFOLIO_DB_PASSWORD` | Le mot de passe de ce rôle |
+   | `PORTFOLIO_ADMIN_PASSWORD` | Le mot de passe du compte administrateur du site public |
+
+3. Ouvre l’adresse `onrender.com` fournie par Render. Les pages, le formulaire et `/admin` y sont accessibles. La première visite après une mise en veille peut prendre plus de temps.
+
+Une base Neon neuve démarre avec le contenu des fichiers JSON. Les modifications déjà enregistrées dans la base H2 locale nécessitent un transfert si tu veux les retrouver en ligne. Sur Render gratuit, les ports SMTP courants sont bloqués. Les messages du formulaire restent consultables dans l’administration. [Limites réseau de Render](https://render.com/docs/free#outbound-network-traffic)

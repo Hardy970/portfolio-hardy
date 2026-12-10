@@ -1,0 +1,170 @@
+.project-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(64rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--surface);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop {
+  background: rgb(18 24 20 / 78%);
+}
+
+.project-dialog.fullscreen {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 3;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.close-button:hover {
+  background: var(--panel);
+}
+
+.gallery {
+  position: relative;
+  height: min(55dvh, 34.375rem);
+  overflow: hidden;
+  background: #161a17;
+}
+
+.fullscreen .gallery {
+  height: 100%;
+}
+
+.image-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1000ms ease-in-out, transform 1000ms ease-in-out;
+}
+
+.image-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.image-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.expand-image {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
+
+.step {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font-size: 1.8rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+.step:hover {
+  background: white;
+  color: var(--ink);
+}
+
+.previous {
+  left: 0.8rem;
+}
+
+.next {
+  right: 0.8rem;
+}
+
+.positions {
+  position: absolute;
+  inset: auto 0 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.positions button {
+  display: grid;
+  min-width: 1.25rem;
+  min-height: 1.5rem;
+  place-items: center;
+  pointer-events: auto;
+  color: white;
+}
+
+.positions button::after {
+  width: 0.5rem;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 55%);
+  transition: width 500ms ease, background-color 500ms ease;
+  content: '';
+}
+
+.positions button[aria-current]::after {
+  width: 2.5rem;
+  background: white;
+}
+
+.details {
+  padding: 2rem clamp(1.2rem, 5vw, 3rem) 2.5rem;
+}
+
+.description {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.technologies {
+  margin-top: 1.3rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 1.2rem;
+}
+
+@media (hover: hover) {
+  .project-dialog:not(.fullscreen) .step {
+    opacity: 0;
+  }
+
+  .project-dialog .gallery:hover .step,
+  .project-dialog .gallery:focus-within .step {
+    opacity: 1;
+  }
+}

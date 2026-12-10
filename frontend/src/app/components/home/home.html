@@ -1,0 +1,19 @@
+<app-hero-section />
+
+<section id="about" class="about">
+  <div class="site-shell page-section about-inner">
+    <div>
+      <h2 class="section-title">À propos</h2>
+      @for (paragraph of profile().about; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+    <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait"
+         [alt]="'Portrait de ' + profile().name" width="300" height="300" loading="lazy">
+  </div>
+</section>
+
+<section class="site-shell page-section contact">
+  <h2 class="section-title">Contact</h2>
+  <a routerLink="/contact" class="text-link">M’écrire</a>
+</section>

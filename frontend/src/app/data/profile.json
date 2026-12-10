@@ -1,0 +1,14 @@
+{
+  "name": "Hardy Adimou",
+  "pageTitle": "Hardy Adimou | Portfolio",
+  "intro": "J’étudie l’informatique à Polytech Nantes. Je m’intéresse au développement web et mobile.",
+  "about": [
+    "Quand je développe une application, je m’intéresse autant à ce qu’on voit à l’écran qu’à ce qui se passe côté serveur.",
+    "Ce portfolio me sert à présenter mes projets, de l’idée de départ aux outils utilisés pour la mettre en pratique."
+  ],
+  "portraitUrl": "images/pp.jpeg",
+  "defaultProjectImageUrl": "images/project-default.webp",
+  "email": "hardyadimou2005@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/hardy-adimou-000a86263/",
+  "githubUrl": "https://github.com/Hardy970"
+}

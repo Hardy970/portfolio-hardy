@@ -1,0 +1,91 @@
+[
+  {
+    "id": 5,
+    "title": "Portfolio",
+    "description": "Le site sur lequel je présente mes projets et mon parcours à Polytech Nantes.",
+    "images": [
+      "images/portfolio.png"
+    ],
+    "languages": [
+      "Angular",
+      "TypeScript",
+      "SCSS"
+    ],
+    "githubUrl": "https://github.com/Hardy970/portfolio-hardy",
+    "weight": 30
+  },
+  {
+    "id": 6,
+    "title": "Démineur",
+    "description": "Un démineur écrit en C.",
+    "images": [],
+    "languages": [
+      "C"
+    ],
+    "githubUrl": "https://github.com/Hardy970/Demineur",
+    "weight": 25
+  },
+  {
+    "id": 7,
+    "title": "Gestion de contacts",
+    "description": "Un projet de gestion de contacts en Dart.",
+    "images": [],
+    "languages": [
+      "Dart"
+    ],
+    "githubUrl": "https://github.com/Hardy970/Projet_dart_gestionContact",
+    "weight": 20
+  },
+  {
+    "id": 1,
+    "title": "Eco-Tracker",
+    "description": "Une application mobile qui estime l’empreinte carbone des achats.",
+    "images": [],
+    "languages": [
+      "Flutter",
+      "Firebase",
+      "Python"
+    ],
+    "demo": true,
+    "weight": 10
+  },
+  {
+    "id": 2,
+    "title": "Nantes E-Sport Arena",
+    "description": "Une plateforme pour organiser des tournois locaux et suivre les scores en direct.",
+    "images": [],
+    "languages": [
+      "Angular",
+      "Node.js",
+      "Socket.IO"
+    ],
+    "demo": true,
+    "weight": 8
+  },
+  {
+    "id": 3,
+    "title": "Polytech Room Finder",
+    "description": "Un plan interactif pour aider les nouveaux étudiants à trouver leur salle à Polytech Nantes.",
+    "images": [],
+    "languages": [
+      "React Native",
+      "Leaflet",
+      "PostgreSQL"
+    ],
+    "demo": true,
+    "weight": 5
+  },
+  {
+    "id": 4,
+    "title": "Cyber-Sentinel",
+    "description": "Un outil qui utilise l’apprentissage automatique pour repérer les anomalies du trafic réseau.",
+    "images": [],
+    "languages": [
+      "Python",
+      "TensorFlow",
+      "Docker"
+    ],
+    "demo": true,
+    "weight": 9
+  }
+]

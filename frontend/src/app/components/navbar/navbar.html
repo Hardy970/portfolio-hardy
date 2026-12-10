@@ -1,0 +1,45 @@
+<header class="site-header">
+  <div class="site-shell header-inner">
+    <div class="identity">
+      <button
+        type="button"
+        class="portrait-trigger"
+        [attr.aria-label]="'Agrandir le portrait de ' + profile().name"
+        aria-haspopup="dialog"
+        (click)="portraitDialog.showModal()"
+      >
+        <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait" alt="" width="42" height="42">
+      </button>
+      <a routerLink="/" class="wordmark" (click)="isMenuOpen.set(false)">{{ profile().name }}</a>
+    </div>
+
+    <button
+      type="button"
+      class="menu-button"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="navigation"
+      (click)="isMenuOpen.set(!isMenuOpen())"
+    >
+      {{ isMenuOpen() ? 'Fermer' : 'Menu' }}
+    </button>
+
+    <nav id="navigation" aria-label="Navigation principale" [class.is-open]="isMenuOpen()">
+      <a routerLink="/" routerLinkActive="current" ariaCurrentWhenActive="page"
+         [routerLinkActiveOptions]="{ exact: true }" (click)="isMenuOpen.set(false)">Accueil</a>
+      <a routerLink="/projets" routerLinkActive="current" ariaCurrentWhenActive="page"
+         (click)="isMenuOpen.set(false)">Projets</a>
+      <a routerLink="/contact" routerLinkActive="current" ariaCurrentWhenActive="page"
+         (click)="isMenuOpen.set(false)">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<dialog
+  #portraitDialog
+  class="portrait-dialog"
+  [attr.aria-label]="'Portrait de ' + profile().name"
+  (click)="$event.target === portraitDialog && portraitDialog.close()"
+>
+  <button type="button" class="close-portrait" autofocus (click)="portraitDialog.close()">Fermer</button>
+  <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait" [alt]="'Portrait de ' + profile().name">
+</dialog>

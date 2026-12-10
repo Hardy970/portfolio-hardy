@@ -1,0 +1,15 @@
+<section class="site-shell hero">
+  <div class="intro">
+    <h1>{{ profile().name }}</h1>
+    <p>{{ profile().intro }}</p>
+    <a class="text-link desktop-link" routerLink="/projets">Voir mes projets</a>
+    <button
+      type="button"
+      class="text-link mobile-link"
+      (click)="carousel.scrollIntoView({ behavior: 'smooth' })"
+    >Voir les projets à la une</button>
+  </div>
+  <div #carousel>
+    <app-project-carousel />
+  </div>
+</section>
