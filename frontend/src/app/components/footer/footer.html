@@ -5,7 +5,9 @@
       <a routerLink="/">Accueil</a>
       <a routerLink="/projets">Projets</a>
       <a routerLink="/contact">Contact</a>
-      @if (adminEnabled) {
+      @if (adminUrl) {
+        <a [href]="adminUrl">Administration</a>
+      } @else if (adminEnabled) {
         <a routerLink="/admin">Administration</a>
       }
     </nav>

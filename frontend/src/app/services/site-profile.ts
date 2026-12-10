@@ -17,7 +17,11 @@ export class SiteProfile {
   constructor() {
     if (this.api.enabled) {
       afterNextRender(() => this.api.get<Profile>('/profile').subscribe({
-        next: profile => this.content.set(profile),
+        next: profile => this.content.set({
+          ...profile,
+          portraitUrl: this.api.mediaUrl(profile.portraitUrl),
+          defaultProjectImageUrl: this.api.mediaUrl(profile.defaultProjectImageUrl),
+        }),
         error: () => {},
       }));
     }

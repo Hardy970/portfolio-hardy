@@ -52,6 +52,25 @@ class PortfolioApiTest {
     }
 
     @Test
+    void githubPagesCanReadPublicDataWithoutAccessToTheSession() throws Exception {
+        String githubPages = "https://hardy970.github.io";
+        mvc.perform(get("/api/projects").header("Origin", githubPages))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", githubPages))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"));
+        mvc.perform(get("/api/profile").header("Origin", githubPages))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", githubPages));
+        mvc.perform(get("/api/profile").header("Origin", "https://unrelated.example"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/session").header("Origin", githubPages))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+        mvc.perform(options("/api/contact").header("Origin", githubPages)
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void contactIsStoredAndNotifiesTheOwner() throws Exception {
         var message = """
                 {"name":"Visiteur test","email":"visitor@example.test","message":"Bonjour depuis le formulaire."}

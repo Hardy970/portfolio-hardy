@@ -2,7 +2,9 @@
   <h1 class="page-title">Administration</h1>
   @if (error()) { <p class="feedback" role="alert">{{ error() }}</p> }
 
-  @if (!enabled) {
+  @if (adminUrl) {
+    <p class="feedback"><a class="text-link" [href]="adminUrl">Ouvrir l’administration</a></p>
+  } @else if (!enabled) {
     <p class="feedback">L’administration est disponible sur le site hébergé avec Spring Boot.</p>
   } @else if (checking()) {
     <p class="feedback" role="status">Chargement de la session…</p>

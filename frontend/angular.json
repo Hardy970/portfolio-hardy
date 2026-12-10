@@ -64,6 +64,14 @@
                   "with": "src/app/config/api.static.ts"
                 }
               ]
+            },
+            "github-pages": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/config/api.ts",
+                  "with": "src/app/config/api.github-pages.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

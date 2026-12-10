@@ -30,8 +30,16 @@ export class ProjectService {
     this.pendingRequest?.unsubscribe();
     this.pendingRequest = this.injector.get(HttpClient).get<readonly Project[]>(url, { timeout: 5000 }).subscribe({
       next: projects => {
-        this.requestFailed.set(!Array.isArray(projects));
-        if (Array.isArray(projects)) this.catalog.set(projects);
+        if (!Array.isArray(projects)) {
+          this.requestFailed.set(true);
+          return;
+        }
+
+        this.catalog.set(projects.map((project: Project) => ({
+          ...project,
+          images: project.images.map(image => this.api.mediaUrl(image)),
+        })));
+        this.requestFailed.set(false);
       },
       error: () => this.requestFailed.set(true),
     });

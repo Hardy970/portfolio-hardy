@@ -1,6 +1,7 @@
 package fr.hardy.portfolio;
 
 import jakarta.servlet.DispatcherType;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,9 +11,26 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 class SecurityConfig {
+    @Bean
+    UrlBasedCorsConfigurationSource corsConfigurationSource() {
+        var configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of("https://hardy970.github.io"));
+        configuration.setAllowedMethods(List.of(HttpMethod.GET.name()));
+
+        var source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/profile", configuration);
+        source.registerCorsConfiguration("/api/projects", configuration);
+        source.registerCorsConfiguration("/api/media/*", configuration);
+        return source;
+    }
+
     @Bean
     InMemoryUserDetailsManager portfolioAdmin(
             @Value("${portfolio.admin.username:admin}") String username,
@@ -29,6 +47,7 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain portfolioSecurity(HttpSecurity http) throws Exception {
         return http
+                .cors(withDefaults())
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/health", "/api/projects", "/api/profile",

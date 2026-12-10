@@ -66,7 +66,18 @@ Sur un domaine servi en HTTPS, configure `PORTFOLIO_SECURE_COOKIE=true`. Fais pe
 
 ## Hébergement gratuit
 
-Le script `npm --prefix frontend run deploy` publie un aperçu statique sur GitHub Pages à partir des fichiers JSON. Pour le portfolio dynamique, le [Dockerfile](Dockerfile) assemble Angular et Spring Boot dans un seul service. Le site, l’API, le formulaire et l’administration utilisent alors la même adresse HTTPS.
+### GitHub Pages et Northflank
+
+Le [portfolio sur GitHub Pages](https://hardy970.github.io/portfolio-hardy/) affiche le profil et les projets des fichiers JSON au chargement, puis récupère le contenu à jour auprès de Spring Boot sur Northflank. Les liens **Envoyer un message** et **Administration** ouvrent les pages correspondantes sur Northflank.
+
+1. Pousse la branche `master` sur GitHub et attends que Northflank déploie le nouveau backend. Spring Boot autorise `https://hardy970.github.io` à lire les routes publiques du profil, des projets et des images importées.
+2. À la racine du dépôt, lance `npm --prefix frontend run deploy` pour publier Angular sur la branche `gh-pages`. Dans **Settings → Pages**, la source de publication est la racine de `gh-pages`.
+
+Les modifications de contenu enregistrées dans l’administration apparaissent sur GitHub Pages au prochain chargement. Si l’adresse Northflank change, mets à jour [l’adresse de l’API pour GitHub Pages](frontend/src/app/config/api.github-pages.ts), puis republie le frontend.
+
+### Déploiement du site complet
+
+Le [Dockerfile](Dockerfile) assemble Angular et Spring Boot dans un seul service. Le site, l’API, le formulaire et l’administration fonctionnent aussi ensemble à l’adresse de ce service.
 
 Le [Blueprint Render](render.yaml) prépare un service web gratuit dans la région de Francfort. Neon fournit la base PostgreSQL. Render met le service en veille après 15 minutes sans trafic et son système de fichiers est temporaire. PostgreSQL conserve les projets, les messages et les photos importées. [Offre gratuite Render](https://render.com/docs/free) · [Offre gratuite Neon](https://neon.com/docs/introduction/plans)
 

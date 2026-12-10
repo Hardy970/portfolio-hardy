@@ -9,7 +9,9 @@ import { SiteProfile } from '../../services/site-profile';
   styleUrl: './footer.scss',
 })
 export class Footer {
+  private readonly api = inject(PortfolioApi);
   protected readonly profile = inject(SiteProfile).profile;
-  protected readonly adminEnabled = inject(PortfolioApi).enabled;
+  protected readonly adminUrl = this.api.remotePage('/admin');
+  protected readonly adminEnabled = this.api.localFormsEnabled;
   protected readonly currentYear = new Date().getFullYear();
 }

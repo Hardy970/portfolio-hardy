@@ -18,6 +18,16 @@ export class PortfolioApi {
   private readonly injector = inject(Injector);
 
   readonly enabled = Boolean(this.base);
+  private readonly remoteOrigin = URL.canParse(this.base) ? new URL(this.base).origin : '';
+  readonly localFormsEnabled = this.enabled && !this.remoteOrigin;
+
+  remotePage(path: '/admin' | '/contact') {
+    return this.remoteOrigin && this.remoteOrigin + path;
+  }
+
+  mediaUrl(path: string) {
+    return path.startsWith('/api/media/') ? this.remoteOrigin + path : path;
+  }
 
   get<T>(path: string) {
     return this.injector.get(HttpClient).get<T>(this.base + path, { timeout: 8000 });

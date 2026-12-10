@@ -51,6 +51,10 @@
           <p role="alert">L’envoi a échoué. Réessayez dans un instant.</p>
         }
       </form>
+    } @else if (contactUrl) {
+      <div>
+        <a class="text-link" [href]="contactUrl">Envoyer un message</a>
+      </div>
     }
   </div>
 </section>
