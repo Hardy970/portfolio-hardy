@@ -45,7 +45,20 @@ La base H2 se trouve dans `backend/data/`. Elle conserve les textes, les projets
 
 ## Formulaire de contact
 
-Le bouton **Envoyer** transmet le formulaire à Spring Boot. Le destinataire peut lire le message dans l’administration. Pour recevoir également une notification par e-mail, configure un serveur SMTP avec `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` et, si nécessaire, `PORTFOLIO_MAIL_FROM`. Pour un serveur SMTP avec STARTTLS sur le port 587, renseigne également `SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true` et `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=true`. La notification est envoyée à l’adresse de contact enregistrée dans le profil.
+Le bouton **Envoyer** transmet le formulaire à Spring Boot. Le message est enregistré dans l’administration. Quand un serveur SMTP est configuré, Spring Boot envoie aussi une notification à `PORTFOLIO_MAIL_TO`, ou à l’adresse de contact du profil si cette variable est vide. En répondant à la notification, tu écris à l’adresse renseignée par le visiteur.
+
+Un compte Gmail personnel peut servir à l’envoi. Active la validation en deux étapes, génère un mot de passe d’application Google et renseigne les valeurs dans **Northflank → Environment → Runtime variables**. [Mots de passe d’application Google](https://support.google.com/accounts/answer/185833?hl=fr) · [Paramètres SMTP Gmail](https://support.google.com/mail/answer/7104828?hl=fr)
+
+| Variable | Valeur |
+| --- | --- |
+| `SPRING_MAIL_HOST` | `smtp.gmail.com` |
+| `SPRING_MAIL_PORT` | `587` |
+| `SPRING_MAIL_USERNAME` | L’adresse Gmail utilisée pour l’envoi |
+| `SPRING_MAIL_PASSWORD` | Le mot de passe d’application Google |
+| `SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH` | `true` |
+| `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE` | `true` |
+| `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED` | `true` |
+| `PORTFOLIO_MAIL_TO` | L’adresse personnelle de réception, même si elle diffère de l’adresse publique |
 
 ## Tests et build
 

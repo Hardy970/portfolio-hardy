@@ -17,20 +17,23 @@ class ContactDelivery {
 
     private final ObjectProvider<JavaMailSender> senderProvider;
     private final String senderAddress;
+    private final String recipientAddress;
 
     ContactDelivery(ObjectProvider<JavaMailSender> senderProvider,
-                    @Value("${portfolio.mail.from:${spring.mail.username:}}") String senderAddress) {
+                    @Value("${portfolio.mail.from:${spring.mail.username:}}") String senderAddress,
+                    @Value("${portfolio.mail.to:}") String recipientAddress) {
         this.senderProvider = senderProvider;
         this.senderAddress = senderAddress;
+        this.recipientAddress = recipientAddress;
     }
 
-    void notifyOwner(ContactInput contact, String recipient) {
+    void notifyOwner(ContactInput contact, String profileEmail) {
         var sender = senderProvider.getIfAvailable();
         if (sender == null || senderAddress.isBlank()) return;
 
         var mail = new SimpleMailMessage();
         mail.setFrom(senderAddress);
-        mail.setTo(recipient);
+        mail.setTo(recipientAddress.isBlank() ? profileEmail : recipientAddress);
         mail.setReplyTo(contact.email());
         mail.setSubject("Message depuis le portfolio");
         mail.setText(contact.name() + " <" + contact.email() + ">\n\n" + contact.message());

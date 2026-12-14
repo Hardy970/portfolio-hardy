@@ -33,7 +33,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.datasource.url=jdbc:h2:mem:portfolio-test;DB_CLOSE_DELAY=-1",
         "portfolio.admin.username=admin",
         "portfolio.admin.password=test-account-for-integration-only",
-        "portfolio.mail.from=portfolio@example.test"
+        "portfolio.mail.from=portfolio@example.test",
+        "portfolio.mail.to=notifications@example.test"
 })
 @AutoConfigureMockMvc
 @Import(PortfolioApiTest.MailTestConfig.class)
@@ -86,6 +87,7 @@ class PortfolioApiTest {
                 .andExpect(status().isCreated());
 
         var sent = mail.lastMessage.get();
+        assertEquals("notifications@example.test", sent.getTo()[0]);
         assertEquals("visitor@example.test", sent.getReplyTo());
         assertTrue(sent.getText().contains("Bonjour depuis le formulaire."));
         var admin = login();
