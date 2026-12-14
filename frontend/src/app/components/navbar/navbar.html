@@ -8,7 +8,7 @@
         aria-haspopup="dialog"
         (click)="portraitDialog.showModal()"
       >
-        <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait" alt="" width="52" height="52">
+        <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait" alt="" width="42" height="42">
       </button>
       <a routerLink="/" class="wordmark" (click)="isMenuOpen.set(false)">{{ profile().name }}</a>
     </div>
