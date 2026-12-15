@@ -52,7 +52,7 @@
   font-weight: 600;
 }
 
-.editor-form input:not([type='checkbox']), .editor-form textarea {
+.editor-form input:not([type='checkbox']), .editor-form textarea, .paste-upload input {
   width: 100%;
   min-width: 0;
   padding: 0.55rem 0.7rem;
@@ -173,6 +173,10 @@ button:disabled, input:disabled {
   border: 1px solid var(--field-line);
   border-radius: 0.25rem;
   background: var(--panel);
+}
+
+.paste-upload {
+  margin-top: 0.65rem;
 }
 
 small, time {
