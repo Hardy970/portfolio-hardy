@@ -7,12 +7,18 @@
   <div class="summary">
     <h3>
       <button type="button" aria-haspopup="dialog" (click)="open.emit()">
-        {{ project().title }}
+        <span>{{ project().title }}</span>
       </button>
     </h3>
     <ul class="technologies" aria-label="Technologies">
-      @for (language of project().languages; track language) {
+      @for (language of visibleTechnologies(); track language) {
         <li>{{ language }}</li>
+      }
+      @if (hiddenTechnologyCount(); as count) {
+        <li class="more-technologies">
+          <span aria-hidden="true">+{{ count }}</span>
+          <span class="sr-only">{{ count }} de plus dans la fiche</span>
+        </li>
       }
     </ul>
     @if (project().githubUrl; as url) {

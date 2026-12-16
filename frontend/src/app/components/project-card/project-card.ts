@@ -16,4 +16,8 @@ export class ProjectCard {
   readonly open = output<void>();
   private readonly site = inject(SiteProfile);
   protected readonly fallbackImage = computed(() => this.site.profile().defaultProjectImageUrl);
+  protected readonly visibleTechnologies = computed(() => this.project().languages.slice(0, 3));
+  protected readonly hiddenTechnologyCount = computed(() =>
+    this.project().languages.length - this.visibleTechnologies().length,
+  );
 }
