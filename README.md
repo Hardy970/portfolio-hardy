@@ -81,7 +81,7 @@ Sur un domaine servi en HTTPS, configure `PORTFOLIO_SECURE_COOKIE=true`. Fais pe
 
 ### GitHub Pages et Northflank
 
-Le [portfolio sur GitHub Pages](https://hardy970.github.io/portfolio-hardy/) affiche le profil et les projets des fichiers JSON au chargement, puis récupère le contenu à jour auprès de Spring Boot sur Northflank. Le formulaire de contact envoie les messages à Spring Boot depuis la page Contact. Le lien **Administration** ouvre Northflank pour la connexion.
+Le [portfolio sur GitHub Pages](https://hardy970.github.io/portfolio-hardy/) affiche la navigation immédiatement et réserve la place du portrait et des projets pendant le chargement depuis Spring Boot sur Northflank. Les fichiers JSON servent de secours si l’API échoue. Le formulaire de contact envoie les messages à Spring Boot depuis la page Contact. Le lien **Administration** ouvre Northflank pour la connexion.
 
 1. Pousse la branche `master` sur GitHub et attends que Northflank déploie le nouveau backend. Spring Boot autorise `https://hardy970.github.io` à lire le profil, les projets et les images importées, et à envoyer le formulaire de contact.
 2. À la racine du dépôt, lance `npm --prefix frontend run deploy` pour publier Angular sur la branche `gh-pages`. Dans **Settings → Pages**, la source de publication est la racine de `gh-pages`.

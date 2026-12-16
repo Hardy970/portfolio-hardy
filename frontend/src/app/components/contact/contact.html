@@ -4,24 +4,29 @@
   <div class="contact-grid">
     <div>
       <p>Pour parler d’un projet ou de mon parcours, vous pouvez m’écrire ici.</p>
-      <dl>
-        <div>
-          <dt>E-mail</dt>
-          <dd><a class="text-link" [href]="'mailto:' + profile().email">{{ profile().email }}</a></dd>
-        </div>
-        @if (profile().linkedinUrl; as url) {
+      @if (profileLoading()) {
+        <p class="sr-only" role="status">Chargement des coordonnées…</p>
+        <div class="loading-lines" aria-hidden="true"><div></div><div></div><div></div></div>
+      } @else {
+        <dl>
           <div>
-            <dt>LinkedIn</dt>
-            <dd><a class="text-link" [href]="url">{{ profile().name }}</a></dd>
+            <dt>E-mail</dt>
+            <dd><a class="text-link" [href]="'mailto:' + profile().email">{{ profile().email }}</a></dd>
           </div>
-        }
-        @if (profile().githubUrl; as url) {
-          <div>
-            <dt>GitHub</dt>
-            <dd><a class="text-link" [href]="url">{{ url.replace('https://github.com/', '').replace('http://github.com/', '') }}</a></dd>
-          </div>
-        }
-      </dl>
+          @if (profile().linkedinUrl; as url) {
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a class="text-link" [href]="url">{{ profile().name }}</a></dd>
+            </div>
+          }
+          @if (profile().githubUrl; as url) {
+            <div>
+              <dt>GitHub</dt>
+              <dd><a class="text-link" [href]="url">{{ url.replace('https://github.com/', '').replace('http://github.com/', '') }}</a></dd>
+            </div>
+          }
+        </dl>
+      }
     </div>
 
     @if (formEnabled) {

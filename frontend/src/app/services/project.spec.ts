@@ -8,7 +8,9 @@ import { PROJECTS_API_URL, ProjectService } from './project';
 describe('ProjectService', () => {
   it('uses the local catalog when no API is configured', () => {
     TestBed.configureTestingModule({});
-    expect(TestBed.inject(ProjectService).projects()).toEqual(LOCAL_PROJECTS);
+    const service = TestBed.inject(ProjectService);
+    expect(service.projects()).toEqual(LOCAL_PROJECTS);
+    expect(service.loading()).toBe(false);
   });
 
   it('uses the API origin for uploaded images when the site is hosted separately', () => {
@@ -56,9 +58,10 @@ describe('ProjectService', () => {
 
     afterEach(() => http.verify());
 
-    it('replaces the local catalog when the API responds after rendering', () => {
+    it('waits for the API before exposing any projects', () => {
       http.expectNone(url);
-      expect(service.projects()).toEqual(LOCAL_PROJECTS);
+      expect(service.projects()).toEqual([]);
+      expect(service.loading()).toBe(true);
 
       TestBed.tick();
       const request = http.expectOne(url);
@@ -66,14 +69,17 @@ describe('ProjectService', () => {
       request.flush([LOCAL_PROJECTS[0]]);
 
       expect(service.projects()).toEqual([LOCAL_PROJECTS[0]]);
+      expect(service.loading()).toBe(false);
       expect(service.apiUnavailable()).toBe(false);
     });
 
-    it('keeps the local catalog when the API request fails', () => {
+    it('uses the local catalog once the API request fails', () => {
       TestBed.tick();
+      expect(service.projects()).toEqual([]);
       http.expectOne(url).flush(null, { status: 503, statusText: 'Service Unavailable' });
 
       expect(service.projects()).toEqual(LOCAL_PROJECTS);
+      expect(service.loading()).toBe(false);
       expect(service.apiUnavailable()).toBe(true);
     });
   });

@@ -9,7 +9,9 @@ import { SiteProfile } from '../../services/site-profile';
 })
 export class Contact {
   private readonly api = inject(PortfolioApi);
-  protected readonly profile = inject(SiteProfile).profile;
+  private readonly site = inject(SiteProfile);
+  protected readonly profile = this.site.profile;
+  protected readonly profileLoading = this.site.loading;
   protected readonly formEnabled = this.api.enabled;
   protected readonly status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 

@@ -9,14 +9,16 @@ export const PROJECTS_API_URL = new InjectionToken<string>('PROJECTS_API_URL');
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
-  private readonly catalog = signal(LOCAL_PROJECTS);
-  private readonly requestFailed = signal(false);
   private readonly url = inject(PROJECTS_API_URL, { optional: true });
+  private readonly catalog = signal<readonly Project[]>(this.url ? [] : LOCAL_PROJECTS);
+  private readonly pending = signal(Boolean(this.url));
+  private readonly requestFailed = signal(false);
   private readonly injector = inject(Injector);
   private readonly api = inject(PortfolioApi);
   private pendingRequest?: Subscription;
 
   readonly projects = this.catalog.asReadonly();
+  readonly loading = this.pending.asReadonly();
   readonly apiUnavailable = this.requestFailed.asReadonly();
 
   constructor() {
@@ -31,7 +33,7 @@ export class ProjectService {
     this.pendingRequest = this.injector.get(HttpClient).get<readonly Project[]>(url, { timeout: 5000 }).subscribe({
       next: projects => {
         if (!Array.isArray(projects)) {
-          this.requestFailed.set(true);
+          this.useFallback();
           return;
         }
 
@@ -40,9 +42,16 @@ export class ProjectService {
           images: project.images.map(image => this.api.mediaUrl(image)),
         })));
         this.requestFailed.set(false);
+        this.pending.set(false);
       },
-      error: () => this.requestFailed.set(true),
+      error: () => this.useFallback(),
     });
+  }
+
+  private useFallback() {
+    if (this.pending()) this.catalog.set(LOCAL_PROJECTS);
+    this.requestFailed.set(true);
+    this.pending.set(false);
   }
 
   save(draft: Omit<Project, 'id'>, id?: number) {

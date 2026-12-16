@@ -76,6 +76,24 @@ button, select {
   text-decoration-thickness: 2px;
 }
 
+.loading-placeholder, .loading-lines > div {
+  border-radius: 0.25rem;
+  background: var(--panel);
+}
+
+.loading-lines {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.loading-lines > div {
+  height: 0.85rem;
+}
+
+.loading-lines > div:last-child {
+  width: 72%;
+}
+
 .primary-action {
   display: inline-flex;
   min-height: 2.85rem;

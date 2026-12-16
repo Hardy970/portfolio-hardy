@@ -11,6 +11,8 @@ import { HeroSection } from '../hero-section/hero-section';
   styleUrl: './home.scss',
 })
 export class Home {
-  protected readonly profile = inject(SiteProfile).profile;
+  private readonly site = inject(SiteProfile);
+  protected readonly profile = this.site.profile;
+  protected readonly profileLoading = this.site.loading;
   protected readonly fallbackPortrait = DEFAULT_PORTRAIT;
 }

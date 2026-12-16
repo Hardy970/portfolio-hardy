@@ -18,7 +18,7 @@ describe('ProjectList', () => {
       imports: [ProjectList],
       providers: [{
         provide: ProjectService,
-        useValue: { projects: signal([portfolio, LOCAL_PROJECTS[1]]), apiUnavailable: signal(false) },
+        useValue: { projects: signal([portfolio, LOCAL_PROJECTS[1]]), loading: signal(false), apiUnavailable: signal(false) },
       }],
     })
     .compileComponents();

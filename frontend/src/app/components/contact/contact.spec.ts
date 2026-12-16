@@ -37,13 +37,14 @@ describe('Contact on GitHub Pages', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: API_URL, useValue: url },
-        { provide: SiteProfile, useValue: { profile: signal(profile) } },
+        { provide: SiteProfile, useValue: { profile: signal(profile), loading: signal(true) } },
       ],
     });
     const fixture = TestBed.createComponent(Contact);
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
 
+    expect(fixture.nativeElement.querySelector('dl')).toBeNull();
     const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
     (form.elements.namedItem('name') as HTMLInputElement).value = 'Visiteur';
     (form.elements.namedItem('email') as HTMLInputElement).value = 'visitor@example.test';

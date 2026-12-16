@@ -1,5 +1,5 @@
 import { afterNextRender, inject, Injectable, signal } from '@angular/core';
-import { tap } from 'rxjs';
+import { finalize, tap } from 'rxjs';
 import defaults from '../data/profile.json';
 import { Profile } from '../models/profile';
 import { PortfolioApi } from './portfolio-api';
@@ -11,12 +11,16 @@ export const DEFAULT_PROJECT_IMAGE = defaults.defaultProjectImageUrl;
 export class SiteProfile {
   private readonly api = inject(PortfolioApi);
   private readonly content = signal<Profile>(defaults);
+  private readonly pending = signal(this.api.enabled);
 
   readonly profile = this.content.asReadonly();
+  readonly loading = this.pending.asReadonly();
 
   constructor() {
     if (this.api.enabled) {
-      afterNextRender(() => this.api.get<Profile>('/profile').subscribe({
+      afterNextRender(() => this.api.get<Profile>('/profile').pipe(
+        finalize(() => this.pending.set(false)),
+      ).subscribe({
         next: profile => this.content.set({
           ...profile,
           portraitUrl: this.api.mediaUrl(profile.portraitUrl),

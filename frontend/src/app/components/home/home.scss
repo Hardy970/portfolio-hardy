@@ -17,12 +17,18 @@
   font-size: 1.1rem;
 }
 
-.about img {
+.about .loading-lines {
+  max-width: 33rem;
+  margin-top: 1.15rem;
+}
+
+.about-portrait {
   width: min(100%, 20rem);
   height: auto;
   aspect-ratio: 1;
   justify-self: end;
   border-radius: 0.25rem;
+  background: var(--panel);
   object-fit: cover;
   object-position: center 42%;
 }
@@ -40,7 +46,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .about img {
+  .about-portrait {
     justify-self: start;
   }
 }

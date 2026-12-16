@@ -110,6 +110,15 @@ app-project-card {
   height: 100%;
 }
 
+.project-grid-loading {
+  margin-top: 6rem;
+}
+
+.project-grid-loading li {
+  height: 26rem;
+  border-radius: 2rem;
+}
+
 @media (min-width: 48rem) {
   .project-index {
     width: min(100% - 8rem, 80rem);

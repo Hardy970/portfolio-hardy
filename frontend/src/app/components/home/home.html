@@ -1,15 +1,23 @@
 <app-hero-section />
 
-<section id="about" class="about">
+<section id="about" class="about" [attr.aria-busy]="profileLoading()">
   <div class="site-shell page-section about-inner">
     <div>
       <h2 class="section-title">À propos</h2>
-      @for (paragraph of profile().about; track $index) {
-        <p>{{ paragraph }}</p>
+      @if (profileLoading()) {
+        <div class="loading-lines" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      } @else {
+        @for (paragraph of profile().about; track $index) {
+          <p>{{ paragraph }}</p>
+        }
       }
     </div>
-    <img [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait"
-         [alt]="'Portrait de ' + profile().name" width="300" height="300" loading="lazy">
+    @if (profileLoading()) {
+      <div class="about-portrait loading-placeholder" aria-hidden="true"></div>
+    } @else {
+      <img class="about-portrait" [src]="profile().portraitUrl" [appImageFallback]="fallbackPortrait"
+           [alt]="'Portrait de ' + profile().name" width="300" height="300" loading="lazy">
+    }
   </div>
 </section>
 

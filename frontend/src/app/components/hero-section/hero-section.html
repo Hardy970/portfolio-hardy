@@ -1,7 +1,12 @@
 <section class="site-shell hero">
   <div class="intro">
     <h1>{{ profile().name }}</h1>
-    <p>{{ profile().intro }}</p>
+    @if (profileLoading()) {
+      <p class="sr-only" role="status">Chargement du profil…</p>
+      <div class="loading-lines" aria-hidden="true"><div></div><div></div><div></div></div>
+    } @else {
+      <p>{{ profile().intro }}</p>
+    }
     <a class="text-link desktop-link" routerLink="/projets">Voir mes projets</a>
     <button
       type="button"

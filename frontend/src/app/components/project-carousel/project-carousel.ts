@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Project } from '../../models/project';
 import { ProjectService } from '../../services/project';
+import { SiteProfile } from '../../services/site-profile';
 import { CAROUSEL_INTERVAL_MS } from '../carousel-timing';
 import { ProjectCard } from '../project-card/project-card';
 import { ProjectModal } from '../project-modal/project-modal';
@@ -23,6 +24,7 @@ import { ProjectModal } from '../project-modal/project-modal';
 })
 export class ProjectCarousel implements OnDestroy {
   private readonly projectService = inject(ProjectService);
+  private readonly site = inject(SiteProfile);
   private readonly rendered = signal(false);
   private autoPlayInterval?: ReturnType<typeof setInterval>;
 
@@ -33,11 +35,12 @@ export class ProjectCarousel implements OnDestroy {
   );
   protected readonly currentIndex = linkedSignal({ source: this.projects, computation: () => 0 });
   protected readonly selectedProject = signal<Project | null>(null);
+  protected readonly loading = computed(() => this.projectService.loading() || this.site.loading());
 
   constructor() {
     afterNextRender(() => this.rendered.set(true));
     effect(() => {
-      if (this.rendered()) this.startAutoPlay();
+      if (this.rendered() && !this.loading()) this.startAutoPlay();
     });
   }
 

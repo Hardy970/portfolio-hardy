@@ -40,10 +40,14 @@
   transform: scale(1) translateX(0);
 }
 
-app-project-card, .all-projects-content {
+app-project-card, .all-projects-content, .loading-card {
   width: 100%;
   max-width: 21.25rem;
   height: 28.125rem;
+}
+
+.loading-card {
+  border-radius: 2.5rem;
 }
 
 .all-projects-content {
@@ -140,7 +144,7 @@ h3 {
 }
 
 @media (min-width: 48rem) {
-  app-project-card, .all-projects-content {
+  app-project-card, .all-projects-content, .loading-card {
     max-width: 23.75rem;
   }
 

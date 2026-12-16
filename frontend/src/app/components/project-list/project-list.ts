@@ -1,6 +1,7 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Project } from '../../models/project';
 import { ProjectService } from '../../services/project';
+import { SiteProfile } from '../../services/site-profile';
 import { ProjectCard } from '../project-card/project-card';
 import { ProjectModal } from '../project-modal/project-modal';
 
@@ -12,7 +13,9 @@ import { ProjectModal } from '../project-modal/project-modal';
 })
 export class ProjectList {
   private readonly projectService = inject(ProjectService);
+  private readonly site = inject(SiteProfile);
 
+  protected readonly loading = computed(() => this.projectService.loading() || this.site.loading());
   protected readonly apiUnavailable = this.projectService.apiUnavailable;
   protected readonly technologies = computed(() =>
     [...new Set(this.projectService.projects().flatMap(project => project.languages))]

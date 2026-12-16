@@ -10,5 +10,7 @@ import { ProjectCarousel } from '../project-carousel/project-carousel';
   styleUrl: './hero-section.scss',
 })
 export class HeroSection {
-  protected readonly profile = inject(SiteProfile).profile;
+  private readonly site = inject(SiteProfile);
+  protected readonly profile = this.site.profile;
+  protected readonly profileLoading = this.site.loading;
 }

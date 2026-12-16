@@ -20,12 +20,17 @@
   gap: 0.75rem;
 }
 
-.portrait-trigger {
+.portrait-trigger, .portrait-placeholder {
   width: 2.625rem;
   height: 2.625rem;
+  flex: none;
   overflow: hidden;
   border: 1px solid var(--field-line);
   border-radius: 50%;
+  background: var(--panel);
+}
+
+.portrait-trigger {
   transition: transform 150ms ease;
 }
 

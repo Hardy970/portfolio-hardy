@@ -10,7 +10,9 @@ import { DEFAULT_PORTRAIT, SiteProfile } from '../../services/site-profile';
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  protected readonly profile = inject(SiteProfile).profile;
+  private readonly site = inject(SiteProfile);
+  protected readonly profile = this.site.profile;
+  protected readonly profileLoading = this.site.loading;
   protected readonly fallbackPortrait = DEFAULT_PORTRAIT;
   protected readonly isMenuOpen = signal(false);
 }
